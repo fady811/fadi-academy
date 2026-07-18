@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلب تسجيل جديد</title>
+    <style>
+        body { font-family: 'Cairo', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #0F172A; font-size: 24px; }
+        .badge { display: inline-block; padding: 6px 16px; border-radius: 100px; font-weight: 700; font-size: 13px; }
+        .badge-pending { background: #FEF3C7; color: #92400E; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+        .info-item { background: #F8FAFC; padding: 14px 18px; border-radius: 10px; }
+        .info-item .label { font-size: 12px; color: #64748B; font-weight: 600; display: block; margin-bottom: 4px; }
+        .info-item .value { font-size: 16px; font-weight: 700; color: #0F172A; }
+        .footer { margin-top: 30px; text-align: center; color: #94A3B8; font-size: 14px; border-top: 1px solid #E2E8F0; padding-top: 20px; }
+        .whatsapp-btn { display: inline-block; background: #25D366; color: #fff; padding: 10px 24px; border-radius: 100px; text-decoration: none; font-weight: 700; margin-top: 16px; }
+        @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 طلب تسجيل جديد</h1>
+            <span class="badge badge-pending">قيد الانتظار</span>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">👤 اسم الطالب</span>
+                <span class="value">{{ student.student_name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📚 الصف الدراسي</span>
+                <span class="value">{{ student.get_grade_display }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📍 المحافظة</span>
+                <span class="value">{{ student.governorate }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📱 رقم الطالب</span>
+                <span class="value">{{ student.student_phone }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📱 رقم ولي الأمر</span>
+                <span class="value">{{ student.parent_phone }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">💻 نوع الدراسة</span>
+                <span class="value">{{ student.get_study_type_display }}</span>
+            </div>
+        </div>
+        
+        {% if student.notes %}
+        <div style="background:#F8FAFC;padding:14px 18px;border-radius:10px;margin-bottom:20px;">
+            <span style="font-size:12px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📝 ملاحظات</span>
+            <p style="margin:0;color:#0F172A;">{{ student.notes }}</p>
+        </div>
+        {% endif %}
+        
+        <div style="text-align:center;margin-top:24px;">
+            <a href="https://wa.me/{{ whatsapp_number }}" class="whatsapp-btn" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i> تواصل مع الطالب
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>تم استلام الطلب في {{ student.created_at|date:"Y-m-d H:i" }}</p>
+            <p style="font-size:12px;color:#94A3B8;">Fadi Academy - نظام إدارة الطلاب</p>
+        </div>
+    </div>
+</body>
+</html>

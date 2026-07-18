@@ -1,0 +1,577 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fadi Academy | تعلم علوم الحاسب والبرمجة مع مهندس برمجيات حقيقي</title>
+    <meta name="description" content="Fadi Academy: تعلم علوم الحاسب والبرمجة للثانوية العامة مع المهندس فادي، مهندس برمجيات يعمل في السوق الحقيقي. حصة تجريبية مجانية.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSRF Token for AJAX -->
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    
+    <!-- Static CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header id="navbar">
+    <div class="container nav-inner">
+        <a href="#hero" class="logo">
+            <span class="logo-mark"><i class="fa-solid fa-code"></i></span> Fadi Academy
+        </a>
+        <nav class="nav-links" aria-label="روابط التنقل الرئيسية">
+            <a href="#hero">الرئيسية</a>
+            <a href="#about">من أنا</a>
+            <a href="#features">المميزات</a>
+            <a href="#content">المحتوى</a>
+            <a href="#projects">المشاريع</a>
+            <a href="#register">التسجيل</a>
+            <a href="#faq">الأسئلة</a>
+            <a href="#contact">تواصل</a>
+        </nav>
+        <div class="nav-cta">
+            <a href="#register" class="btn btn-outline btn-nav">ابدأ الآن</a>
+            <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-primary btn-nav">
+                <i class="fa-brands fa-whatsapp"></i> واتساب
+            </a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" aria-hidden="true">
+    <i class="fa-solid fa-xmark mobile-close" id="mobileClose"></i>
+    <a href="#hero">الرئيسية</a>
+    <a href="#about">من أنا</a>
+    <a href="#features">المميزات</a>
+    <a href="#content">المحتوى</a>
+    <a href="#projects">المشاريع</a>
+    <a href="#register">التسجيل</a>
+    <a href="#faq">الأسئلة</a>
+    <a href="#contact">تواصل</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <div class="typing-line"><span id="typingText"></span><span class="cursor"></span></div>
+            <h1 class="hero-title reveal in">تعلم علوم الحاسب والبرمجة مع <span class="highlight">مهندس برمجيات</span> يعمل في السوق الحقيقي</h1>
+            <p class="hero-sub reveal in" style="transition-delay:.1s">لا نهدف فقط إلى النجاح في الامتحان، بل إلى بناء عقلية مبرمج قادر على التفكير، وحل المشكلات، وصناعة مستقبله.</p>
+            <div class="hero-btns reveal in" style="transition-delay:.2s">
+                <a href="#register" class="btn btn-primary">احجز الحصة المجانية</a>
+                <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب
+                </a>
+            </div>
+            <div class="hero-trust reveal in" style="transition-delay:.3s">
+                <div class="item"><i class="fa-solid fa-check"></i> خبرة حقيقية في سوق البرمجيات</div>
+                <div class="item"><i class="fa-solid fa-check"></i> متابعة مستمرة مع ولي الأمر</div>
+                <div class="item"><i class="fa-solid fa-check"></i> أونلاين وأوفلاين</div>
+            </div>
+        </div>
+        <div class="hero-visual reveal-scale in" style="transition-delay:.2s">
+            <div class="avatar-card">
+                <img src="{% static 'images/fadi-photo.jpg' %}" alt="المهندس فادي" class="hero-image">
+            </div>
+            <div class="float-badge fb1"><i class="fa-brands fa-python" style="color:#2563EB"></i> Python</div>
+            <div class="float-badge fb2"><i class="fa-brands fa-js" style="color:#06B6D4"></i> JavaScript</div>
+            <div class="float-badge fb3"><i class="fa-solid fa-robot" style="color:#2563EB"></i> AI</div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section id="stats">
+    <div class="container stats-grid">
+        <div class="reveal in"><div class="stat-num" data-count="4">0</div><div class="stat-label">سنوات خبرة</div></div>
+        <div class="reveal in" style="transition-delay:.1s"><div class="stat-num" data-count="10">0</div><div class="stat-label">مشروع احترافي</div></div>
+        <div class="reveal in" style="transition-delay:.2s"><div class="stat-num" data-count="3000">0</div><div class="stat-label">طالب ومنصة</div></div>
+        <div class="reveal in" style="transition-delay:.3s"><div class="stat-num" data-count="100">0</div><div class="stat-label">طالب تم تدريبهم</div></div>
+    </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section id="features">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-star"></i> لماذا Fadi Academy</span>
+            <h2>خبرة من السوق، لا من الكتاب فقط</h2>
+            <p>كل ما تتعلمه هنا مبني على تجربة عملية حقيقية داخل شركات برمجة، وليس مجرد شرح نظري للمنهج.</p>
+        </div>
+        <div class="grid-3 stagger">
+            {% for feature in features %}
+            <div class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-{{ feature.icon }}"></i></div>
+                <h3>{{ feature.title }}</h3>
+                <p>{{ feature.description }}</p>
+            </div>
+            {% empty %}
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-briefcase"></i></div><h3>خبرة عملية حقيقية</h3><p>تعلم من شخص يبني أنظمة برمجية فعلية يوميًا، لا من يشرح فقط ما هو مكتوب في المنهج.</p></div>
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Software Engineer</h3><p>مهندس برمجيات يعمل حاليًا في السوق، ويستخدم نفس الأدوات التي يتعلمها الطالب في مشاريع حقيقية.</p></div>
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div><h3>مشاريع حقيقية</h3><p>الطالب لا يتعلم النظرية فقط، بل يشارك في بناء مشاريع برمجية كاملة تحاكي سوق العمل.</p></div>
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-people-roof"></i></div><h3>متابعة ولي الأمر</h3><p>تقارير دورية واضحة لولي الأمر عن مستوى الطالب وتطوره خطوة بخطوة.</p></div>
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-clipboard-check"></i></div><h3>واجبات ومتابعة</h3><p>نظام واجبات ومتابعة أسبوعي يضمن ثبات مستوى الطالب واستيعابه الفعلي.</p></div>
+            <div class="card reveal"><div class="card-icon"><i class="fa-solid fa-display"></i></div><h3>منصة أونلاين وأوفلاين</h3><p>مرونة كاملة في طريقة الحضور، حصص حضورية أو أونلاين، وكلاهما بنفس الجودة.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="alt">
+    <div class="container about-grid">
+        <div class="about-card reveal-scale">
+            <img src="{% static 'images/fadi-photo.jpg' %}" alt="المهندس فادي" class="about-image">
+            <div class="about-badges">
+                <div class="chip" style="top:8%;right:6%;"><i class="fa-solid fa-server"></i> Full Stack</div>
+                <div class="chip" style="bottom:10%;left:6%;"><i class="fa-solid fa-users"></i> +100 طالب</div>
+            </div>
+        </div>
+        <div class="about-text">
+            <span class="eyebrow reveal"><i class="fa-solid fa-user"></i> من أنا</span>
+            <h2 class="about-title reveal">أنا لا أشرح المنهج فقط... أنا أنقل خبرة حقيقية</h2>
+            <div class="reveal" style="transition-delay:.1s">
+                <p>أنا المهندس فادي، مهندس برمجيات ومطوّر Full Stack أعمل يوميًا على بناء أنظمة وتطبيقات حقيقية تُستخدم في السوق. قبل أن أكون مدرّسًا، أنا مبرمج يواجه نفس المشكلات التي يواجهها أي مطوّر محترف، ويحلها.</p>
+                <p>هذه الخبرة هي ما يميز الطريقة التي أشرح بها. لا أكتفي بتوصيل المعلومة كما هي في الكتاب، بل أربطها دائمًا بكيفية استخدامها فعليًا في مشروع حقيقي، حتى يفهم الطالب "لماذا" وليس فقط "كيف".</p>
+                <p>هدفي ليس فقط أن ينجح الطالب في مادة علوم الحاسب، بل أن يخرج بعقلية مبرمج حقيقي: يحلل المشكلة، يبني الحل، ويثق في قدرته على التعلم المستمر.</p>
+            </div>
+            <div class="about-tags reveal" style="transition-delay:.2s">
+                <span class="tag"><i class="fa-solid fa-check"></i> Software Engineer</span>
+                <span class="tag"><i class="fa-solid fa-check"></i> Full Stack Developer</span>
+                <span class="tag"><i class="fa-solid fa-check"></i> Programming Instructor</span>
+                <span class="tag"><i class="fa-solid fa-check"></i> Production Systems</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TECHNOLOGIES ================= -->
+<section id="tech">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> التقنيات</span>
+            <h2>نفس الأدوات المستخدمة في سوق العمل</h2>
+            <p>الطالب يتدرب على التقنيات الحقيقية التي تستخدمها الشركات، لا أمثلة نظرية بعيدة عن الواقع.</p>
+        </div>
+        <div class="tech-wrap reveal">
+            <div class="tech-badge"><i class="fa-brands fa-python"></i> Python</div>
+            <div class="tech-badge"><i class="fa-solid fa-layer-group"></i> Django</div>
+            <div class="tech-badge"><i class="fa-brands fa-laravel"></i> Laravel</div>
+            <div class="tech-badge"><i class="fa-solid fa-mobile-screen"></i> Flutter</div>
+            <div class="tech-badge"><i class="fa-brands fa-java"></i> Java</div>
+            <div class="tech-badge"><i class="fa-brands fa-js"></i> JavaScript</div>
+            <div class="tech-badge"><i class="fa-solid fa-code"></i> TypeScript</div>
+            <div class="tech-badge"><i class="fa-solid fa-robot"></i> AI</div>
+            <div class="tech-badge"><i class="fa-brands fa-docker"></i> Docker</div>
+            <div class="tech-badge"><i class="fa-brands fa-aws"></i> AWS</div>
+            <div class="tech-badge"><i class="fa-brands fa-git-alt"></i> Git</div>
+            <div class="tech-badge"><i class="fa-solid fa-plug"></i> REST APIs</div>
+            <div class="tech-badge"><i class="fa-solid fa-database"></i> SQL</div>
+            <div class="tech-badge"><i class="fa-solid fa-elephant"></i> PostgreSQL</div>
+            <div class="tech-badge"><i class="fa-solid fa-database"></i> MySQL</div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="content" class="alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-route"></i> خطة التعلم</span>
+            <h2>رحلة تعلم متكاملة خطوة بخطوة</h2>
+            <p>مسار مدروس يأخذ الطالب من الأساسيات إلى مستوى الاحتراف بثقة تامة.</p>
+        </div>
+        <div class="roadmap">
+            <div class="rm-item reveal"><div class="rm-dot">1</div><h4>أساسيات علوم الحاسب</h4><p>فهم المفاهيم الجوهرية التي يقوم عليها كل شيء في البرمجة.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">2</div><h4>البرمجة</h4><p>كتابة كود حقيقي وفهم منطق البرمجة من الصفر باحتراف.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">3</div><h4>حل المشكلات</h4><p>تنمية القدرة على تحليل المشكلات والوصول لحلول منطقية.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">4</div><h4>الخوارزميات</h4><p>إتقان طرق التفكير التي يعتمد عليها أي مبرمج محترف.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">5</div><h4>المشاريع</h4><p>تطبيق كل ما تم تعلمه في مشاريع برمجية حقيقية وكاملة.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">6</div><h4>الذكاء الاصطناعي</h4><p>مقدمة عملية لعالم AI وكيفية دمجه في المشاريع الحديثة.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">7</div><h4>التجهيز الجامعي</h4><p>إعداد كامل يواكب متطلبات كليات الحاسبات والذكاء الاصطناعي.</p></div>
+            <div class="rm-item reveal"><div class="rm-dot">8</div><h4>عقلية المبرمج المحترف</h4><p>بناء عقلية مستقلة قادرة على التعلم والتطور المستمر في السوق.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section id="projects" class="alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-shield-heart"></i> ثقة أولياء الأمور</span>
+            <h2>لماذا يثق أولياء الأمور في Fadi Academy؟</h2>
+            <p>لأننا نربط التعليم بالنتائج، والنتائج بالمتابعة، والمتابعة بالثقة.</p>
+        </div>
+        <div class="grid-3 stagger">
+            <div class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3>شرح عملي ومباشر</h3>
+                <p>نعلم الطالب كيف يفكر ويطبق، وليس فقط كيف يحفظ، وهو ما ينعكس على مستواه في المدرسة والمستقبل.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-user-shield"></i></div>
+                <h3>متابعة مستمرة مع ولي الأمر</h3>
+                <p>نعمل على بناء ثقة حقيقية بين الأسرة والأكاديمية من خلال تحديثات واضحة ومستمرة.</p>
+            </div>
+            <div class="card reveal">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>نتائج واضحة ومقيسة</h3>
+                <p>كل خطوة في المنهج تتدرج مع التقييم والتطبيق، حتى يشعر ولي الأمر أن الطالب يتقدم فعلاً.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FREE SESSION CTA ================= -->
+<section id="free-session">
+    <div class="container">
+        <div class="cta-banner reveal-scale">
+            <h2>احجز حصتك المجانية الآن</h2>
+            <p>جرّب طريقة الشرح بنفسك قبل الاشتراك، وتعرّف على أسلوب تعلم مختلف تمامًا يجمع بين المنهج والخبرة العملية الحقيقية.</p>
+            <div class="cta-btns">
+                <a href="#register" class="btn btn-primary">سجّل الآن مجانًا</a>
+                <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب مباشر
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="alt">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-circle-question"></i> الأسئلة الشائعة</span>
+            <h2>كل ما تريد معرفته</h2>
+            <p>إجابات مباشرة عن الأسئلة الأكثر شيوعًا من الطلاب وأولياء الأمور.</p>
+        </div>
+        <div class="faq-list" id="faqList">
+            {% for faq in faqs %}
+            <div class="faq-item">
+                <div class="faq-q">{{ faq.question }} <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>{{ faq.answer }}</p></div>
+            </div>
+            {% empty %}
+            <div class="faq-item">
+                <div class="faq-q">هل الحصص أونلاين أم حضورية؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>يوفر Fadi Academy النظامين معًا، أونلاين وأوفلاين، ويمكن للطالب اختيار ما يناسبه أو الجمع بينهما.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">هل المحتوى مناسب لمنهج الثانوية العامة المصرية؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>نعم، المحتوى مصمم خصيصًا ليغطي مادة علوم الحاسب لصفوف العاشر والحادي عشر والثاني عشر مع إضافات عملية تفوق المنهج.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">هل سأتعلم مهارات تفيدني بعد الثانوية العامة؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>بالتأكيد، نركز على بناء أساس برمجي حقيقي يؤهلك للجامعة وسوق العمل، وليس فقط اجتياز الامتحان.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">هل يتابع ولي الأمر تقدم الطالب؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>نعم، يحصل ولي الأمر على تقارير دورية واضحة عن أداء الطالب ومستوى تطوره في المادة.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">هل توجد حصة تجريبية مجانية؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>نعم، يمكنك حجز حصة تجريبية مجانية للتعرف على أسلوب الشرح قبل التسجيل الرسمي.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">هل أحتاج خبرة سابقة في البرمجة؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>لا، البرنامج مصمم ليبدأ من الأساسيات ويتدرج بشكل مناسب لجميع المستويات.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">كيف يتم التواصل والدعم أثناء البرنامج؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>يتوفر دعم مستمر عبر واتساب والمنصة التعليمية للإجابة على استفسارات الطالب أولًا بأول.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q">كيف أسجل ابني/ابنتي في الأكاديمية؟ <i class="fa-solid fa-plus"></i></div>
+                <div class="faq-a"><p>يمكنك تعبئة نموذج التسجيل بالأسفل أو التواصل مباشرة عبر واتساب وسنقوم بمتابعة باقي الخطوات معك.</p></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ================= REGISTRATION ================= -->
+<section id="register">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow"><i class="fa-solid fa-pen-to-square"></i> التسجيل</span>
+            <h2>ابدأ رحلتك مع Fadi Academy</h2>
+            <p>عبّئ البيانات وسنتواصل معك خلال وقت قصير لتأكيد الحصة المجانية.</p>
+        </div>
+        <div class="form-wrap reveal-scale">
+            <form id="regForm" method="POST" action="{% url 'api_register' %}" novalidate>
+                {% csrf_token %}
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="studentName">اسم الطالب</label>
+                        <input type="text" id="studentName" name="student_name" placeholder="اكتب الاسم بالكامل" required>
+                        <span class="field-error">من فضلك أدخل اسم الطالب</span>
+                    </div>
+                    <div class="field">
+                        <label for="grade">الصف الدراسي</label>
+                        <select id="grade" name="grade" required>
+                            <option value="10">اولي ثانوي</option>
+                            <option value="11">تانيه ثانوي</option>
+                            <option value="12">تالته ثانوي</option>
+                        </select>
+                        <span class="field-error">من فضلك اختر الصف الدراسي</span>
+                    </div>
+                    <div class="field">
+                        <label for="governorate">المحافظة</label>
+                        <input type="text" id="governorate" name="governorate" placeholder="مثال: القاهرة" required>
+                        <span class="field-error">من فضلك أدخل المحافظة</span>
+                    </div>
+                    <div class="field">
+                        <label for="studentPhone">رقم الطالب</label>
+                        <input type="tel" id="studentPhone" name="student_phone" placeholder="01xxxxxxxxx" required>
+                        <span class="field-error">من فضلك أدخل رقم هاتف صحيح</span>
+                    </div>
+                    <div class="field">
+                        <label for="parentPhone">رقم ولي الأمر</label>
+                        <input type="tel" id="parentPhone" name="parent_phone" placeholder="01xxxxxxxxx" required>
+                        <span class="field-error">من فضلك أدخل رقم هاتف صحيح</span>
+                    </div>
+                    <div class="field full">
+                        <label>نوع الدراسة</label>
+                        <div class="radio-group" id="studyTypeGroup">
+                            <label class="radio-opt" data-value="online">
+                                <input type="radio" name="study_type" value="online"> Online
+                            </label>
+                            <label class="radio-opt" data-value="offline">
+                                <input type="radio" name="study_type" value="offline"> Offline
+                            </label>
+                        </div>
+                        <span class="field-error" id="studyTypeError">من فضلك اختر نوع الدراسة</span>
+                    </div>
+                    <div class="field full" style="display:none;">
+                        <label for="notes">ملاحظات إضافية</label>
+                        <textarea id="notes" name="notes" rows="2" placeholder="أي ملاحظات إضافية..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary form-submit" id="submitBtn">سجّل الآن</button>
+            </form>
+            <div class="success-msg" id="successMsg" style="display:none;">
+                <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                <h3>تم إرسال طلبك بنجاح</h3>
+                <p>سنتواصل معك قريبًا لتأكيد حصتك المجانية. يمكنك أيضًا التواصل الفوري عبر واتساب.</p>
+                <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="margin-top:22px;">
+                    <i class="fa-brands fa-whatsapp"></i> تواصل عبر واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo"><span class="logo-mark"><i class="fa-solid fa-code"></i></span> Fadi Academy</div>
+                <p style="max-width:320px;font-size:14.5px;">تعليم علوم الحاسب والبرمجة بخبرة حقيقية من سوق العمل، لبناء عقلية مبرمج قادر على صناعة مستقبله.</p>
+                <div class="footer-social">
+                    <a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" aria-label="لينكدإن"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#about">من أنا</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#projects">المشاريع</a></li>
+                    <li><a href="#register">التسجيل</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <ul>
+                    <li><i class="fa-brands fa-whatsapp" style="color:#25D366;margin-left:6px;"></i> {{ whatsapp_number }}</li>
+                    <li><i class="fa-solid fa-location-dot" style="color:var(--accent);margin-left:6px;"></i> مصر</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 Fadi Academy. جميع الحقوق محفوظة.</div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener" class="wa-float" aria-label="تواصل عبر واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button class="back-top" id="backTop" aria-label="الرجوع لأعلى"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Static JS -->
+<script src="{% static 'js/main.js' %}"></script>
+
+<!-- Form handling script -->
+<script>
+(function() {
+    "use strict";
+
+    const form = document.getElementById('regForm');
+    const successMsg = document.getElementById('successMsg');
+    const submitBtn = document.getElementById('submitBtn');
+    const egyptPhone = /^01[0125][0-9]{8}$/;
+
+    function setError(fieldEl, isError) {
+        fieldEl.classList.toggle('error', isError);
+    }
+
+    // Radio group handling
+    document.querySelectorAll('.radio-opt').forEach(opt => {
+        opt.addEventListener('click', function() {
+            const group = this.closest('.radio-group');
+            group.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+            this.classList.add('selected');
+            this.querySelector('input').checked = true;
+            
+            // Clear error
+            document.getElementById('studyTypeError').style.display = 'none';
+        });
+    });
+
+    // Form submission via AJAX
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let valid = true;
+
+        // Validate name
+        const name = document.getElementById('studentName');
+        const nameField = name.closest('.field');
+        if (name.value.trim().length < 3) {
+            setError(nameField, true);
+            valid = false;
+        } else {
+            setError(nameField, false);
+        }
+
+        // Validate grade
+        const grade = document.getElementById('grade');
+        const gradeField = grade.closest('.field');
+        if (!grade.value) {
+            setError(gradeField, true);
+            valid = false;
+        } else {
+            setError(gradeField, false);
+        }
+
+        // Validate governorate
+        const gov = document.getElementById('governorate');
+        const govField = gov.closest('.field');
+        if (gov.value.trim().length < 2) {
+            setError(govField, true);
+            valid = false;
+        } else {
+            setError(govField, false);
+        }
+
+        // Validate student phone
+        const sPhone = document.getElementById('studentPhone');
+        const sPhoneField = sPhone.closest('.field');
+        if (!egyptPhone.test(sPhone.value.trim())) {
+            setError(sPhoneField, true);
+            valid = false;
+        } else {
+            setError(sPhoneField, false);
+        }
+
+        // Validate parent phone
+        const pPhone = document.getElementById('parentPhone');
+        const pPhoneField = pPhone.closest('.field');
+        if (!egyptPhone.test(pPhone.value.trim())) {
+            setError(pPhoneField, true);
+            valid = false;
+        } else {
+            setError(pPhoneField, false);
+        }
+
+        // Validate study type
+        const studyTypeChecked = form.querySelector('input[name="study_type"]:checked');
+        const studyTypeError = document.getElementById('studyTypeError');
+        if (!studyTypeChecked) {
+            studyTypeError.style.display = 'block';
+            valid = false;
+        } else {
+            studyTypeError.style.display = 'none';
+        }
+
+        if (!valid) return;
+
+        // Submit form via AJAX
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري الإرسال...';
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+            } else {
+                // Show errors
+                if (data.errors) {
+                    for (const [field, errors] of Object.entries(data.errors)) {
+                        const fieldEl = document.getElementById(field);
+                        if (fieldEl) {
+                            const fieldWrapper = fieldEl.closest('.field');
+                            setError(fieldWrapper, true);
+                            const errorSpan = fieldWrapper.querySelector('.field-error');
+                            if (errorSpan) {
+                                errorSpan.textContent = errors.join(', ');
+                            }
+                        }
+                    }
+                } else {
+                    alert(data.message || 'حدث خطأ، يرجى المحاولة مرة أخرى');
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('حدث خطأ في الاتصال، يرجى المحاولة مرة أخرى');
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'سجّل الآن';
+        });
+    });
+
+    // Real-time validation
+    document.querySelectorAll('#regForm input, #regForm select').forEach(el => {
+        el.addEventListener('blur', function() {
+            const field = this.closest('.field');
+            if (this.value.trim() === '' && this.hasAttribute('required')) {
+                setError(field, true);
+            } else {
+                setError(field, false);
+            }
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>

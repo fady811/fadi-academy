@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة جديدة</title>
+    <style>
+        body { font-family: 'Cairo', Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { color: #0F172A; font-size: 24px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+        .info-item { background: #F8FAFC; padding: 14px 18px; border-radius: 10px; }
+        .info-item .label { font-size: 12px; color: #64748B; font-weight: 600; display: block; margin-bottom: 4px; }
+        .info-item .value { font-size: 16px; font-weight: 700; color: #0F172A; }
+        .message-box { background: #F8FAFC; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .message-box .label { font-size: 12px; color: #64748B; font-weight: 600; display: block; margin-bottom: 8px; }
+        .message-box p { margin: 0; color: #0F172A; line-height: 1.8; }
+        .footer { margin-top: 30px; text-align: center; color: #94A3B8; font-size: 14px; border-top: 1px solid #E2E8F0; padding-top: 20px; }
+        @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✉️ رسالة جديدة</h1>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">👤 الاسم</span>
+                <span class="value">{{ message.name }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📧 البريد الإلكتروني</span>
+                <span class="value">{{ message.email }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📱 الهاتف</span>
+                <span class="value">{{ message.phone|default:"غير متوفر" }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">📌 الموضوع</span>
+                <span class="value">{{ message.subject }}</span>
+            </div>
+        </div>
+        
+        <div class="message-box">
+            <span class="label">📝 نص الرسالة</span>
+            <p>{{ message.message|linebreaks }}</p>
+        </div>
+        
+        <div class="footer">
+            <p>تم الإرسال في {{ message.created_at|date:"Y-m-d H:i" }}</p>
+            <p style="font-size:12px;color:#94A3B8;">Fadi Academy - نظام التواصل</p>
+        </div>
+    </div>
+</body>
+</html>
